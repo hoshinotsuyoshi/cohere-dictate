@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cohere-dictate"
+version = "0.1.0"
+description = "Local speech transcription for Apple Silicon Macs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "huggingface-hub",
+    "mlx-audio",
+    "sounddevice",
+]
+
+[project.scripts]
+cohere-dictate = "cohere_dictate:main"
+
+[tool.uv]
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.uv.sources]
+mlx-audio = { git = "https://github.com/Blaizzy/mlx-audio.git", rev = "6e451db9e3816ab96111404d11585641b97b0f5d" }
